@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vikash Kumar Singh· CSE Lecturer Portfolio</title>
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background: #f8fafc;
+            color: #0f172a;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* header & navigation */
+        nav {
+            background: white;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(8px);
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.5rem;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #1e293b;
+            font-weight: 500;
+            transition: color 0.2s;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            color: #2563eb;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: #1e293b;
+            cursor: pointer;
+        }
+
+        /* sections general */
+        section {
+            padding: 5rem 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 2.5rem;
+            background: linear-gradient(135deg, #0f172a, #334155);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.02em;
+        }
+
+        /* hero */
+        .hero {
+            padding: 4rem 0 3rem;
+            background: linear-gradient(145deg, #ffffff 0%, #f1f5f9 100%);
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .hero-grid {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-content {
+            flex: 1 1 350px;
+        }
+
+        .hero-badge {
+            background: #dbeafe;
+            color: #1e40af;
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .hero-name {
+            font-size: 3.2rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(145deg, #1e293b, #2563eb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-title {
+            font-size: 1.5rem;
+            color: #334155;
+            margin-bottom: 1.2rem;
+        }
+
+        .hero-bio {
+            font-size: 1.1rem;
+            color: #475569;
+            max-width: 550px;
+            margin-bottom: 2rem;
+        }
+
+        .hero-photo {
+            flex: 0 0 240px;
+            text-align: center;
+        }
+
+        .profile-pic {
+            width: 240px;
+            height: 240px;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.15);
+            border: 5px solid white;
+            background: #cbd5e1;
+        }
+
+        .profile-pic-placeholder {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #2563eb, #7c3aed);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 5rem;
+            font-weight: 600;
+        }
+
+        /* cards */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1.8rem;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.02);
+            border: 1px solid #f0f2f5;
+            transition: 0.2s;
+        }
+
+        .card:hover {
+            border-color: #b3c7ff;
+            box-shadow: 0 12px 25px rgba(37, 99, 235, 0.08);
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            color: #2563eb;
+            margin-bottom: 1rem;
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .list-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem 0.8rem;
+            margin-top: 0.8rem;
+        }
+
+        .tag {
+            background: #eef2ff;
+            color: #1e3a8a;
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .teaching-item {
+            margin-bottom: 1.2rem;
+        }
+
+        .teaching-item h4 {
+            font-weight: 600;
+            color: #0f172a;
+        }
+
+        .download-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: #f1f4f9;
+            padding: 0.4rem 1rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            text-decoration: none;
+            color: #1e293b;
+            margin-top: 0.5rem;
+        }
+
+        .video-embed {
+            background: #e2e8f0;
+            aspect-ratio: 16/9;
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #334155;
+            font-weight: 500;
+        }
+
+        /* contact form */
+        .contact-form {
+            max-width: 600px;
+            background: white;
+            padding: 2.5rem;
+            border-radius: 2rem;
+            box-shadow: 0 15px 30px -10px rgba(0, 0, 0, 0.05);
+            border: 1px solid #eef2f6;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 0.9rem 1.2rem;
+            border: 1px solid #d1d9e6;
+            border-radius: 40px;
+            font-size: 1rem;
+            background: #fafcff;
+        }
+
+        textarea {
+            border-radius: 1.5rem;
+            resize: vertical;
+        }
+
+        .btn {
+            background: #1e293b;
+            color: white;
+            border: none;
+            padding: 0.9rem 2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(145deg, #2563eb, #4f46e5);
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(145deg, #1d4ed8, #4338ca);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+            font-size: 1.8rem;
+            margin: 2rem 0 0;
+        }
+
+        .social-links a {
+            color: #334155;
+            transition: 0.2s;
+        }
+
+        .social-links a:hover {
+            color: #2563eb;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem 0;
+            color: #64748b;
+        }
+
+        /* responsive */
+        @media (max-width: 750px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero-grid {
+                flex-direction: column-reverse;
+                text-align: center;
+            }
+
+            .hero-bio {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .profile-pic {
+                width: 180px;
+                height: 180px;
+            }
+        }
+
+        /* JS toggle simulation */
+        .nav-links.show {
+            display: flex;
+            flex-direction: column;
+            position: absolute;
+            top: 70px;
+            left: 0;
+            width: 100%;
+            background: white;
+            padding: 2rem;
+            box-shadow: 0 20px 30px rgba(0, 0, 0, 0.1);
+            gap: 1.2rem;
+            align-items: center;
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="container nav-wrapper">
+            <div class="logo"><i class="fas fa-code"></i> Vikash.dev</div>
+            <div class="nav-links" id="navbarLinks">
+                <a href="#hero">Home</a>
+                <a href="#about">About</a>
+                <a href="#teaching">Teaching</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#admin">Roles</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <button class="mobile-menu-btn" id="menuToggle"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <span class="hero-badge"><i class="fas fa-chalkboard-teacher"></i> Lecturer · Researcher · Mentor</span>
+                <h1 class="hero-name">Vikash Kumar Singh</h1>
+                <div class="hero-title">Computer Science Lecturer & Full‑stack Developer</div>
+                <p class="hero-bio">
+                    I bridge theory with practice — passionate about AI, data structures, and project‑led learning.
+                    Helping students build real skills for tomorrow.
+                </p>
+                <div class="social-links" style="margin:1rem 0 0; font-size:1.4rem;">
+                    <a href="#"><i class="fab fa-github"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+            <div class="hero-photo">
+                <div class="profile-pic">
+                    <div class="profile-pic-placeholder"><img src="prophile.png" alt=""></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About (Academic & Professional) -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-user-graduate" style="margin-right:10px;"></i> Academic &
+                professional background</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <h3>Education</h3>
+                    <p>M.Tech CSE – BERI Bhopal
+                        (2026)<br>B.Tech CSE – Punjabi University (2021)</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-briefcase"></i></div>
+                    <h3>Experience</h3>
+                    <p><strong>Lecturer</strong> – VIT,Patna (present)<br><strong>Lecturer
+                            </strong> – Dr. Bhim Rao Ambedkar Mission (March 2022- Sept 2023) </p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-certificate"></i></div>
+                    <h3>Certifications</h3>
+                    <div class="list-tags">
+                        <span class="tag">Microsoft Certified: Azure AI</span>
+                        <span class="tag">Google IT Automation with Python</span>
+                        <span class="tag">NPTEL: Data Structures (Topper)</span>
+                        <span class="tag">AWS Academy Educator</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Teaching Portfolio (most important) -->
+    <section id="teaching">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-chalkboard"></i> Teaching portfolio</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-book-open"></i></div>
+                    <h3>Courses taught</h3>
+                    <ul style="margin-left:1.2rem;">
+                        <li>Data Structures & Algorithms</li>
+                        <li>Database Management Systems</li>
+                        <li>Operating Systems</li>
+                        <li>Web Development (MERN)</li>
+                        <li>Artificial Intelligence</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-download"></i></div>
+                    <h3>Study material</h3>
+                    <div><a href="#" class="download-link"><i class="fas fa-file-pdf"></i> DS lecture slides (unit
+                            1-5)</a></div>
+                    <div><a href="#" class="download-link"><i class="fas fa-file-powerpoint"></i> DBMS notes with
+                            examples</a></div>
+                    <div><a href="#" class="download-link"><i class="fas fa-file-archive"></i> Python lab
+                            assignments</a></div>
+                    <div><a href="#" class="download-link"><i class="fas fa-external-link-alt"></i> OS reference
+                            cards</a></div>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fab fa-youtube"></i></div>
+                    <h3>Video lectures</h3>
+                    <div class="video-embed" style="background:#cbd5e1; color:#1e293b;">
+                        <i class="fab fa-youtube" style="font-size:2rem; margin-right:8px;"></i> youtube.com/@priya_cs
+                    </div>
+                    <p style="margin-top:0.8rem;">▶️ Recursion tree method (watch now) <br>▶️ DBMS normalisation
+                        playlist</p>
+                </div>
+                <div class="card" style="grid-column: span 3; max-width:100%;">
+                    <div class="card-icon"><i class="fas fa-heart"></i></div>
+                    <h3>Teaching philosophy</h3>
+                    <p><em>“Learning happens by building. I follow project-led teaching — every theory is backed by a
+                            mini project. My classroom is a lab where we experiment, fail, and improve.”</em> – <i>Vikash</i>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technical Skills split -->
+    <section id="skills">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-terminal"></i> Technical skills</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <h3><i class="fas fa-code"></i> Languages</h3>
+                    <div class="list-tags">
+                        <span class="tag">C</span><span class="tag">C++</span><span class="tag">Java</span><span
+                            class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">SQL</span>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3><i class="fas fa-tools"></i> Tools & frameworks</h3>
+                    <div class="list-tags">
+                        <span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Git</span><span
+                            class="tag">Docker</span><span class="tag">MongoDB</span><span
+                            class="tag">PostgreSQL</span><span class="tag">VS Code</span>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3><i class="fas fa-comments"></i> Soft skills</h3>
+                    <div class="list-tags">
+                        <span class="tag">mentoring</span><span class="tag">curriculum design</span><span
+                            class="tag">public speaking</span><span class="tag">team leadership</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects & Research -->
+    <section id="projects">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-flask"></i> Projects & research</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-laptop-code"></i></div>
+                    <h3>Personal projects</h3>
+                    <p><strong>🔹 EduAnalytics</strong> – dashboard to predict student performance (Flask + ML) <a
+                            href="#">GitHub</a></p>
+                    <p><strong>🔹 CodeReview AI</strong> – automated feedback for assignments (OpenAI API)</p>
+                    <p><strong>🔹 VisualDS</strong> – interactive sorting visualizer (React + D3)</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-scroll"></i></div>
+                    <h3>Research papers</h3>
+                 
+                    <p>📄 “Generative AI for code hints” – under review</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-users"></i></div>
+                    <h3>Guided student projects</h3>
+                    <p>🔸 Smart parking IoT (final year, 2024) <br> 🔸 AI crop advisor (BTech project) <br> 🔸 Library
+                        management system (2nd year DBMS)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Administrative roles -->
+    <section id="admin">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-building"></i> Administrative roles</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-crown"></i></div>
+                    <h3>Roles</h3>
+                    <ul>
+                        <li>IIC President </li>
+                    
+                    </ul>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-trophy"></i></div>
+                    <h3>Achievements</h3>
+                    <p>🏆 Organised 5 workshops (AI/ML,
+                        web dev) with 300+ participants</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & social -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-paper-plane"></i> Let's connect</h2>
+            <div style="display:flex; flex-wrap:wrap; gap:3rem;">
+                <div class="contact-form">
+                    <h3 style="margin-bottom:1.8rem;">Send a message</h3>
+                    <form id="quickContact">
+                        <div class="form-group">
+                            <input type="text" placeholder="Your name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" placeholder="Email address" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea rows="3" placeholder="Query / collaboration idea..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Send
+                            message</button>
+                    </form>
+                    <p style="margin-top:1rem; font-size:0.9rem; color:#2563eb;" id="formFeedback"></p>
+                </div>
+                <div style="flex:1;">
+                    <h3 style="margin-bottom:1rem;">Contact & social</h3>
+                    <p><i class="fas fa-envelope" style="color:#2563eb; width:2rem;"></i> utkarsh09singh@gmail.com
+                    </p>
+                    <p><i class="fas fa-phone-alt" style="color:#2563eb;"></i> +91 XXXXXXXXXX</p>
+                    <div class="social-links" style="gap:2rem;">
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-google-scholar"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                    <p style="margin-top:2rem;"><i class="fas fa-map-pin"></i> Patna, India</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2025 Vikash Kumar Singh – CS Lecturer. Built with <i class="fas fa-heart" style="color:#dc2626;"></i> for
+                teaching.</p>
+        </div>
+    </footer>
+
+    <!-- tiny JavaScript for mobile menu + form demo -->
+    <script>
+        (function () {
+            // mobile toggle
+            const menuBtn = document.getElementById('menuToggle');
+            const navLinks = document.getElementById('navbarLinks');
+
+            if (menuBtn) {
+                menuBtn.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    navLinks.classList.toggle('show');
+                });
+
+                // close if click outside
+                document.addEventListener('click', function (event) {
+                    if (!navLinks.contains(event.target) && !menuBtn.contains(event.target)) {
+                        navLinks.classList.remove('show');
+                    }
+                });
+            }
+
+            // contact form simple feedback (prevent actual submit)
+            const contactForm = document.getElementById('quickContact');
+            const feedbackSpan = document.getElementById('formFeedback');
+            if (contactForm) {
+                contactForm.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    feedbackSpan.innerHTML = '✅ Thanks for reaching out! (demo)';
+                    contactForm.reset();
+                });
+            }
+
+            // smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    const href = this.getAttribute('href');
+                    if (href === "#") return;
+                    const target = document.querySelector(href);
+                    if (target) {
+                        e.preventDefault();
+                        target.scrollIntoView({ behavior: 'smooth' });
+                        // if mobile menu open, close it
+                        if (navLinks.classList.contains('show')) navLinks.classList.remove('show');
+                    }
+                });
+            });
+        })();
+    </script>
+</body>
+
+</html>
